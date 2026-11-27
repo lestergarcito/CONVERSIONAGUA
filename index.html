@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Referencia de enfriamiento y conversor de temperatura del agua.">
+    <title>Temperatura y estados del agua</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Temperatura y estados del agua</h1>
+            <p>Consulta la gráfica de referencia, convierte Celsius a Fahrenheit e identifica el estado del agua.</p>
+        </div>
+        <div class="hero-icon" aria-hidden="true">❄️</div>
+    </header>
+
+    <main class="container">
+
+        <!-- PASO 00: IMAGEN ORIGINAL DE REFERENCIA -->
+        <section class="panel reference-panel">
+            <div class="section-heading">
+                <span class="step">00</span>
+                <div>
+                    <h2>Imagen de referencia</h2>
+                    <p>Gráfica proporcionada para consultar los cambios de estado del agua.</p>
+                </div>
+            </div>
+
+            <div class="reference-image-wrap">
+                <img
+                    src="referencia.png"
+                    alt="Imagen original de referencia: gráfica de enfriamiento del agua"
+                    class="reference-image"
+                >
+            </div>
+        </section>
+
+        <!-- PASO 01: CONVERSOR -->
+        <section class="panel">
+            <div class="section-heading">
+                <span class="step">01</span>
+                <div>
+                    <h2>Conversor de temperatura</h2>
+                    <p>Ingresa una temperatura en grados Celsius.</p>
+                </div>
+            </div>
+
+            <form id="temperatureForm" novalidate>
+                <label for="celsius">Temperatura en Celsius (°C)</label>
+                <div class="input-row">
+                    <input
+                        id="celsius"
+                        name="celsius"
+                        type="number"
+                        step="any"
+                        placeholder="Ej. 25"
+                        inputmode="decimal"
+                        aria-describedby="inputError"
+                        required
+                    >
+                    <button type="submit">Convertir</button>
+                    <button type="button" id="clearButton" class="secondary">Limpiar</button>
+                </div>
+                <p id="inputError" class="error" role="alert"></p>
+            </form>
+
+            <div class="result" aria-live="polite">
+                <div class="result-item">
+                    <span>Equivalencia en Fahrenheit</span>
+                    <strong id="fahrenheit">— °F</strong>
+                </div>
+                <div class="result-item state-result">
+                    <span>Estado del agua</span>
+                    <strong id="waterState">Esperando temperatura</strong>
+                    <p id="explanation">Ingresa un valor y presiona Convertir.</p>
+                </div>
+            </div>
+
+            <p class="formula">Fórmula: °F = (°C × 9/5) + 32</p>
+        </section>
+
+        <!-- PASO 02: GRAFICA -->
+        <section class="panel graph-panel">
+            <div class="section-heading">
+                <span class="step">02</span>
+                <div>
+                    <h2>Gráfica de enfriamiento del agua</h2>
+                    <p>Representación interactiva de los cambios de estado a presión atmosférica.</p>
+                </div>
+            </div>
+
+            <div class="graph-wrap">
+                <svg class="cooling-graph" viewBox="0 0 760 430"
+                     role="img" aria-labelledby="graphTitle graphDesc">
+                    <title id="graphTitle">Gráfica de enfriamiento del agua</title>
+                    <desc id="graphDesc">El vapor se enfría, se condensa a 100 grados, el agua líquida se enfría, se solidifica a cero grados y luego se enfría como hielo.</desc>
+
+                    <defs>
+                        <linearGradient id="lineGradient" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#e6a323"/>
+                            <stop offset="48%" stop-color="#2583df"/>
+                            <stop offset="100%" stop-color="#163d86"/>
+                        </linearGradient>
+                    </defs>
+
+                    <line x1="92" y1="45" x2="92" y2="350" class="axis"/>
+                    <line x1="92" y1="350" x2="690" y2="350" class="axis"/>
+                    <line x1="92" y1="125" x2="690" y2="125" class="guide hot"/>
+                    <line x1="92" y1="260" x2="690" y2="260" class="guide cold"/>
+
+                    <text x="22" y="130" class="tick">100 °C</text>
+                    <text x="42" y="265" class="tick">0 °C</text>
+                    <text x="25" y="48" class="axis-label">Temperatura</text>
+                    <text x="610" y="390" class="axis-label">Tiempo</text>
+
+                    <polyline points="95,75 180,125 330,125 455,260 590,260 665,350"
+                              class="curve"/>
+
+                    <text x="120" y="95" class="phase gas">GAS</text>
+                    <text x="205" y="153" class="phase-label">CONDENSACIÓN</text>
+                    <text x="345" y="205" class="phase liquid">LÍQUIDO</text>
+                    <text x="470" y="290" class="phase-label">SOLIDIFICACIÓN</text>
+                    <text x="605" y="320" class="phase solid">SÓLIDO</text>
+
+                    <circle cx="330" cy="125" r="5" class="point"/>
+                    <circle cx="455" cy="260" r="5" class="point"/>
+
+                    <line id="graphMarkerLine" x1="455" y1="60" x2="455" y2="260"
+                          class="marker-line" visibility="hidden"/>
+                    <circle id="graphMarker" cx="455" cy="260" r="9"
+                            class="graph-marker" visibility="hidden"/>
+                </svg>
+            </div>
+
+            <div class="legend">
+                <span><i class="dot gas-dot"></i> Gas</span>
+                <span><i class="dot liquid-dot"></i> Líquido</span>
+                <span><i class="dot solid-dot"></i> Sólido</span>
+                <span><i class="dot marker-dot"></i> Temperatura del agua</span>
+            </div>
+        </section>
+
+        <section class="note">
+            <strong>Importante:</strong>
+            A 100 °C ocurre la condensación (gas y líquido) y a 0 °C ocurre
+            la solidificación (líquido y sólido), según la gráfica de referencia.
+        </section>
+    </main>
+ 
+    <script src="conversion.js"></script>
+</body>
+</html>
